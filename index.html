@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SANA-map: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots</title>
+  <meta name="description" content="SANA-map builds a real-time, open-vocabulary multichannel BEV crop map from RGB-D, pose, and text prompts, evaluated on an indoor plant grid and a commercial berry farm.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots">
+  <meta property="og:description" content="Name the crop at deployment time; SANA-map turns RGB-D and pose into a metric semantic crop map in real time, on a commercial berry farm, with no detector retraining.">
+  <meta property="og:image" content="https://travimadox.github.io/sana-map-page/static/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://travimadox.github.io/sana-map-page/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots">
+  <meta name="twitter:description" content="Name the crop at deployment time; SANA-map turns RGB-D and pose into a metric semantic crop map in real time, on a commercial berry farm, with no detector retraining.">
+  <meta name="twitter:image" content="https://travimadox.github.io/sana-map-page/static/images/og-image.jpg">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+  <!-- ============== HERO ============== -->
+  <section class="section hero-head-pad has-text-centered">
+    <div class="container">
+      <!-- TODO: update the venue badge to the accepted/presented status -->
+      <span class="venue-badge">SATNAC 2026 &middot; Full Paper</span>
+      <h1 class="publication-title">
+        From Words to Rows:<br>Prompt-Conditioned Real-Time Semantic Mapping<br>for Agricultural Robots
+      </h1>
+      <p class="subtitle-line">Introducing <span class="sana">SANA-map</span>, an open-vocabulary bird's-eye-view crop map you reconfigure with a text prompt.</p>
+
+      <div class="author-list">
+        <span class="author-block"><a href="mailto:wbbtra001@myuct.ac.za">Travimadox Webb</a><sup>1</sup></span>
+        <span class="author-block"><a href="mailto:paul.amayo@uct.ac.za">Paul Amayo</a><sup>1</sup></span>
+        <span class="author-block"><a href="mailto:nmntal002@myuct.ac.za">Talifhani Nemaangani</a><sup>2</sup></span>
+      </div>
+      <p class="affiliation"><sup>1</sup>African Robotics Unit &nbsp;&middot;&nbsp; <sup>2</sup>Intelligent Connectivity Group</p>
+      <p class="affiliation">Department of Electrical Engineering, University of Cape Town, South Africa</p>
+      <div class="affil-logos">
+        <img src="static/images/logos/uct.png" alt="University of Cape Town">
+        <img src="static/images/logos/aru.png" alt="African Robotics Unit (ARU)">
+        <img src="static/images/logos/icg.svg" alt="Intelligent Connectivity Group (ICG)">
+      </div>
+
+      <div class="link-buttons">
+        <a class="link-btn" href="static/pdf/paper.pdf">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+        </a>
+        <a class="link-btn" href="https://github.com/Travimadox/SANA-map" target="_blank" rel="noopener">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a class="link-btn is-ghost" href="#results">
+          <span class="icon"><i class="fas fa-chart-column"></i></span><span>Results</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TEASER ============== -->
+  <section class="section" style="padding-top:1rem;">
+    <div class="container" style="max-width:1100px;">
+      <div class="figure-pair">
+        <div class="figure-card">
+          <img src="static/images/media/indoor_mapping_process.gif" alt="Live SANA-map run on the indoor test bed: RGB, detections, depth, and the growing semantic map">
+          <p class="figure-caption">
+            <b>Indoor, live.</b> RGB (top left), prompt-conditioned detections (top right), metric depth
+            (bottom left), and the growing semantic BEV map (bottom right), running onboard in real time.
+          </p>
+        </div>
+        <div class="figure-card">
+          <img src="static/images/media/farm_mapping_process.gif" alt="Live SANA-map run at Greendale Berry Farm: RGB, detections, depth, and the growing semantic map">
+          <p class="figure-caption">
+            <b>Greendale Berry Farm, live.</b> The same pipeline, unmodified, running on a commercial berry
+            farm row with the proxy prompt that recovers a usable crop signal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== HIGHLIGHTS ============== -->
+  <section class="section bg-soft" style="padding-top:2.4rem;padding-bottom:2.4rem;">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">30.3&nbsp;fps</div><div class="lbl">open-vocabulary detection onboard (YOLOE)</div></div>
+        <div class="stat"><div class="num">20.9&nbsp;Hz</div><div class="lbl">full pipeline in the field (13.7&nbsp;Hz indoors)</div></div>
+        <div class="stat"><div class="num">0.062&nbsp;m</div><div class="lbl">inter-row spacing MAE vs. surveyed truth</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">farm- or crop-specific detector training</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ABSTRACT ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Abstract</h2>
+      <p class="prose">
+        Plant-level agricultural tasks require maps that preserve crop geometry while remaining adaptable to
+        changes in crop type, growth stage, and deployment objective. Conventional semantic mapping systems
+        typically inherit a fixed detector vocabulary, while many open-vocabulary perception models remain too
+        computationally expensive for continuous onboard use. This paper presents <b>Semantic Agricultural
+        Navigation Agent map (SANA-map)</b>, a real-time open-vocabulary semantic mapping system that constructs
+        a multichannel bird's-eye-view (BEV) map from RGB-D observations, robot pose, and user-specified semantic
+        categories. Open-vocabulary instance masks are fused with depth, back-projected into a semantic point
+        cloud, voxelised, and collapsed into a metric BEV representation. We evaluate SANA-map on a controlled
+        20-plant indoor test bed and at Greendale Berry Farm in Klapmuts, South Africa. Onboard benchmarking
+        shows that YOLOE reaches 30.3&nbsp;fps, while proxy prompts recover a usable crop signal when direct crop
+        prompts fail. The complete pipeline operates at 13.7&nbsp;Hz indoors and 20.9&nbsp;Hz outdoors; a
+        controlled logging comparison shows that exporting the map every frame reduces throughput to
+        6.5&nbsp;Hz, whereas exporting every 30th frame sustains 22.4&nbsp;Hz. Conditioned on successful row
+        recovery, SANA-map matches indoor inter-row spacing with 0.062&nbsp;m mean absolute error (12 of 15 runs)
+        and outdoor within-bed spacing with 0.134&nbsp;m mean absolute error (3 of 5 traverses) on traversals with
+        coherent pose estimates. Separate drift-degraded traversals show that odometry error propagates directly
+        into global row distortion. These results demonstrate real-time, reconfigurable semantic mapping via
+        visually grounded proxy prompting, without farm- or crop-specific detector retraining.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============== CLAIMS ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Four Claims</h2>
+      <p class="section-sub">Each is tested by its own experiment in Section&nbsp;IV of the paper.</p>
+      <div class="claims">
+        <div class="claim">
+          <div class="c-num">C1</div>
+          <p>A frozen, prompt-conditioned open-vocabulary model provides a usable crop signal on a commercial
+          farm at real-time inference rates, with no farm- or crop-specific training.</p>
+        </div>
+        <div class="claim">
+          <div class="c-num">C2</div>
+          <p>The complete SANA-map pipeline sustains real-time onboard operation, although measured
+          throughput is sensitive to map-export instrumentation.</p>
+        </div>
+        <div class="claim">
+          <div class="c-num">C3</div>
+          <p>SANA-map recovers metric planting-row geometry indoors against surveyed ground truth, and
+          outdoors whenever the pose estimate remains coherent.</p>
+        </div>
+        <div class="claim">
+          <div class="c-num">C4</div>
+          <p>Odometry drift propagates directly into distortion of the reconstructed row structure: pose
+          quality bounds global map consistency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== METHOD ============== -->
+  <section class="section bg-soft">
+    <div class="container">
+      <h2 class="section-title">How SANA-map Works</h2>
+      <p class="section-sub">Name the crop at deployment time: the semantic channels follow the prompt, not the training set.</p>
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="n">01 &middot; PERCEPTION</div>
+          <h4>Prompt-conditioned masks</h4>
+          <p>A frozen open-vocabulary model turns the RGB frame into a mask tensor with one channel per
+          user-specified category. YOLOE and YOLO-World are used for the mapping experiments; OWLv2 and
+          Grounding&nbsp;DINO are too slow for continuous onboard use.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="n">02 &middot; PROJECTION</div>
+          <h4>Semantic point cloud</h4>
+          <p>Every valid depth pixel is back-projected through the pinhole model into a gravity-aligned robot
+          frame, carrying an occupancy term plus its per-category confidences.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="n">03 &middot; BEV COLLAPSE</div>
+          <h4>Voxelise &amp; flatten</h4>
+          <p>Trilinear splatting fills a V&times;V&times;K<sub>z</sub> voxel grid at 5&nbsp;cm resolution:
+          V&nbsp;=&nbsp;50 (2.5&times;2.5&nbsp;m) indoors, V&nbsp;=&nbsp;100 (5&times;5&nbsp;m) outdoors; columns
+          are summed and clamped to obstacle, explored, and semantic channels.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="n">04 &middot; FUSION</div>
+          <h4>Geocentric max-fusion</h4>
+          <p>VIO pose warps the egocentric map into the global frame with an affine spatial transform;
+          element-wise maximum fuses it into a persistent K&nbsp;=&nbsp;N<sub>sem</sub>&nbsp;+&nbsp;4 channel map.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TEST SITES ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Test Sites</h2>
+      <p class="section-sub">A Clearpath Husky A300 with a ZED&nbsp;2i stereo camera, tested on a surveyed indoor grid and a commercial berry farm.</p>
+      <div class="figure-card">
+        <img src="static/images/site_farm.jpg" alt="Berry rows under shade netting at Greendale Berry Farm, Klapmuts">
+        <p class="figure-caption">
+          Greendale Berry Farm in Klapmuts, Paarl: paired beds of potted berry bushes under shade netting.
+        </p>
+      </div>
+      <div class="figure-card" style="margin-top:1.4rem;">
+        <img src="static/images/site_indoor.jpg" alt="Controlled indoor test bed: 20 artificial plants in a 4x5 grid with the Husky platform">
+        <p class="figure-caption">
+          The controlled indoor test bed: 20 artificial plants in a 4&times;5 grid at 1.5&nbsp;m spacing,
+          surveyed independently of every onboard sensor. Onboard compute is an Intel i7-13700TE with an
+          8&nbsp;GB RTX&nbsp;4060; a Hesai XT32 lidar is recorded for offline reference only and never feeds
+          the mapping pipeline.
+        </p>
+      </div>
+
+      <div class="figure-pair" style="margin-top:2.4rem;">
+        <div class="figure-card">
+          <img src="static/images/media/indoor_slam_map.gif" alt="SANA-map reconstruction of the indoor 4x5 plant grid building up as the robot drives its serpentine path">
+          <p class="figure-caption">
+            <b>Indoor reconstruction, live.</b> The four-row grid and the driven path (red) build up in real
+            time as the robot covers the bed.
+          </p>
+        </div>
+        <div class="figure-card">
+          <img src="static/images/media/farm_slam_map.gif" alt="SANA-map reconstruction of a Greendale Berry Farm row building up as the robot drives down and back">
+          <p class="figure-caption">
+            <b>Farm reconstruction, live.</b> The mapped row and driven path (red) accumulate as the robot
+            traverses a bed and returns along the neighbouring one.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== RESULTS ============== -->
+  <section class="section bg-soft" id="results">
+    <div class="container">
+      <h2 class="section-title">Results</h2>
+      <p class="section-sub">121 indoor runs (132,475 frames) and five outdoor traverses (46,015 frames).</p>
+
+      <!-- ---- C1: perception ---- -->
+      <h3 class="claim-head"><span>C1</span> Open-vocabulary crop perception</h3>
+      <div class="columns is-centered">
+        <div class="column is-two-thirds">
+          <div class="figure-card">
+            <img src="static/images/figs/outdoor_detector.png" alt="Detector throughput and per-prompt detection yield">
+            <p class="figure-caption">
+              <b>Two detectors are deployable, and the prompt decides the signal.</b> (a) Throughput on
+              target hardware; (b) detections per frame for direct crop prompts against the container proxies
+              that actually fire on this farm.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="prose">
+        Of the four models benchmarked onboard, only YOLOE (30.3&nbsp;fps) and YOLO-World (27.2&nbsp;fps) run
+        fast enough for continuous use; OWLv2 reaches 3.0&nbsp;fps and Grounding&nbsp;DINO 0.84&nbsp;fps. Prompt
+        choice matters just as much as model choice. At Greendale, the direct prompts <code>plant</code> and
+        <code>blueberry bush</code> produce <b>no detections at all</b>, and <code>bush</code> only 0.22 per
+        frame, while the proxy prompts <code>potted plant</code> and <code>flower pot</code>, which name
+        the visible containers rather than the crop, yield 3.44 and 2.27 detections per frame with the same
+        frozen model. Indoors, the deployed configuration reaches 0.977 recall, 0.866 precision, and 0.917 F1,
+        pooled over 15 runs (five repeats each of YOLOE-11, YOLOE-26, and YOLO-World), recovering
+        all 20 plants in 12 of them.
+      </p>
+
+      <p class="table-title">Onboard detector throughput and prompt yield</p>
+      <p class="table-note">Left: inference rate on the target platform (Intel i7-13700TE, RTX&nbsp;4060 8&nbsp;GB). Right: YOLOE detections per frame at the outdoor site, grouped by whether the prompt names the crop or the container it sits in.</p>
+      <div class="split-tables">
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Model</th><th>fps</th><th>Real-time?</th></tr></thead>
+            <tbody>
+              <tr><td>YOLOE</td><td class="hl">30.3</td><td>yes</td></tr>
+              <tr><td>YOLO-World</td><td class="hl">27.2</td><td>yes</td></tr>
+              <tr><td>OWLv2</td><td>3.0</td><td class="muted">no</td></tr>
+              <tr><td>Grounding DINO</td><td>0.84</td><td class="muted">no</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Prompt</th><th>Kind</th><th>Det./frame</th></tr></thead>
+            <tbody>
+              <tr><td>&ldquo;plant&rdquo;</td><td class="muted">crop</td><td class="muted">0.00</td></tr>
+              <tr><td>&ldquo;blueberry bush&rdquo;</td><td class="muted">crop</td><td class="muted">0.00</td></tr>
+              <tr><td>&ldquo;bush&rdquo;</td><td class="muted">crop</td><td>0.22</td></tr>
+              <tr class="sep"><td>&ldquo;potted plant&rdquo;</td><td>proxy</td><td class="hl">3.44</td></tr>
+              <tr><td>&ldquo;flower pot&rdquo;</td><td>proxy</td><td class="hl">2.27</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ---- C2: runtime ---- -->
+      <h3 class="claim-head"><span>C2</span> Real-time onboard performance</h3>
+      <p class="prose">
+        Across 121 indoor runs the median end-to-end frame time is 73.0&nbsp;ms (13.7&nbsp;Hz), with 99.1% of
+        frames completing within 100&nbsp;ms; across five outdoor traverses it is 47.9&nbsp;ms (20.9&nbsp;Hz),
+        with 95.9% under 100&nbsp;ms. A controlled outdoor pair then isolates the instrumentation: with every
+        recording and mapping parameter fixed, exporting the map every frame drops throughput to 6.5&nbsp;Hz,
+        while exporting every 30th frame sustains 22.4&nbsp;Hz, a <b>3.43&times;</b> difference. The
+        semantic-mapping stage itself barely moves, 14.76&nbsp;ms against 13.47&nbsp;ms, so the gap is I/O,
+        not computation.
+      </p>
+
+      <p class="table-title">End-to-end runtime and controlled map-export comparison</p>
+      <p class="table-note">Median frame time, the corresponding rate, and the time spent inside the semantic-mapping stage. The last two rows are the matched export-frequency pair.</p>
+      <div class="table-wrap" style="max-width:46rem;">
+        <table class="rtable">
+          <thead>
+            <tr><th>Setting</th><th>Frame&nbsp;(ms)</th><th>Rate&nbsp;(Hz)</th><th>Mapping&nbsp;(ms)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Indoor campaign</td><td>73.0</td><td class="hl">13.7</td><td>10.6</td></tr>
+            <tr><td>Outdoor campaign</td><td>47.9</td><td class="hl">20.9</td><td>13.4</td></tr>
+            <tr class="sep"><td>Export every frame</td><td>152.8</td><td class="muted">6.5</td><td>14.76</td></tr>
+            <tr><td>Export every 30th</td><td>44.6</td><td class="hl">22.4</td><td>13.47</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ---- C3: geometry ---- -->
+      <h3 class="claim-head"><span>C3</span> Metric row-geometry reconstruction</h3>
+      <div class="columns is-centered">
+        <div class="column is-two-thirds">
+          <div class="figure-card">
+            <img src="static/images/figs/indoor_hero.png" alt="Indoor SANA-map reconstruction beside the annotated lidar reference">
+            <p class="figure-caption">
+              <b>Indoor reconstruction against the reference.</b> The camera-only semantic map (left) recovers
+              the 4&times;5 plant grid; the annotated lidar map (right) supplies the 20 reference centres on the
+              same grid.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-two-thirds">
+          <div class="figure-card">
+            <img src="static/images/figs/outdoor_overlay.png" alt="Outdoor reconstructions against the annotated proxy reference">
+            <p class="figure-caption">
+              <b>Outdoor reconstruction, sound versus degraded odometry.</b> With a coherent pose estimate (a)
+              the mapped plants sit on the reference beds; when the pose degrades (b) the same pipeline smears
+              the rows.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="prose">
+        Indoors, SANA-map recovers the correct four-row structure in 12 of 15 runs. All three failures occur
+        with YOLOE-11 and over-segment the field (22, 22, and 26 detected instances against 20 true
+        plants), and the resulting spurious instances break the row-clustering step entirely, a distinct
+        failure mode from the incomplete-recall runs above. Conditioned on successful row recovery, the mean
+        reconstructed inter-row spacing is 1.541&nbsp;m against the surveyed 1.500&nbsp;m:
+        <b>0.062&nbsp;m MAE</b>, close to one cell at the 5&nbsp;cm map resolution. Inter-plant spacing is
+        less stable (0.205&nbsp;m MAE), mostly because a single plant can fragment into several connected
+        components along the row. Outdoors, where no survey exists, spacing is measured against a manually
+        annotated lidar-derived proxy reference whose own uncertainty is 0.056&nbsp;m RMSE. Three of five
+        traverses on the 15&nbsp;April session recover a stable row structure, giving within-bed spacings of
+        2.604, 2.488, and 2.752&nbsp;m against a 2.481&nbsp;m reference: <b>0.134&nbsp;m MAE</b>. The
+        remaining two traverses map too few instances for a stable estimate and are reported as
+        semantic-coverage failures rather than geometry results.
+      </p>
+
+      <p class="table-title">Recovered row geometry</p>
+      <p class="table-note">Indoor spacings are measured against an independent survey; outdoor spacings against the annotated lidar proxy reference. MAE<sub>d</sub> is the mean absolute spacing error of Eq.&nbsp;(5) in the paper.</p>
+      <div class="table-wrap" style="max-width:56rem;">
+        <table class="rtable">
+          <thead>
+            <tr><th>Site</th><th>Quantity</th><th>Reference&nbsp;(m)</th><th>Estimated&nbsp;(m)</th><th>MAE<sub>d</sub>&nbsp;(m)</th><th>Runs&nbsp;w/ stable rows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Indoor grid</td><td>inter-row spacing</td><td>1.500</td><td>1.541</td><td class="hl">0.062</td><td>12 / 15</td></tr>
+            <tr><td>Indoor grid</td><td>inter-plant spacing</td><td>1.500</td><td class="muted">&ndash;</td><td>0.205</td><td>12 / 15</td></tr>
+            <tr class="sep"><td>Greendale farm</td><td>within-bed spacing</td><td>2.481</td><td>2.604&nbsp;/&nbsp;2.488&nbsp;/&nbsp;2.752</td><td class="hl">0.134</td><td>3 / 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ---- C4: drift ---- -->
+      <h3 class="claim-head"><span>C4</span> Sensitivity to pose drift</h3>
+      <div class="columns is-centered">
+        <div class="column is-two-thirds">
+          <div class="figure-card">
+            <img src="static/images/figs/outdoor_drift.png" alt="Trajectory drift and its propagation into map distortion">
+            <p class="figure-caption">
+              <b>Drift propagates straight into the map.</b> (a) After rigid alignment the Run&nbsp;2 camera
+              trajectory shears away from the lidar reference; (b) error against distance driven for the
+              coherent and drift-degraded traverses.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="prose">
+        Two traverses recorded on 16&nbsp;April with an identical mapping configuration behave very differently.
+        Run&nbsp;1 covers 419&nbsp;m and accumulates drift worth 0.29% of distance travelled; Run&nbsp;2 covers
+        686&nbsp;m and accumulates 3.07%, roughly an order of magnitude more, and already 8.6&nbsp;m of
+        error by the 100&nbsp;m mark, so length alone does not explain it. The reconstructed rows inherit the
+        shear: Run&nbsp;1 keeps a coherent structure while Run&nbsp;2 recovers only 9&ndash;14 rows against a
+        20-row reference, and camera-derived row orientation varies by 6.00&deg; across passes against
+        0.74&deg; for the lidar reference. Because geocentric placement depends directly on the supplied pose,
+        and the present system performs no loop closure or global optimisation, pose quality bounds global map
+        consistency.
+      </p>
+
+      <p class="table-title">Coherent versus drift-degraded traverse</p>
+      <div class="table-wrap" style="max-width:48rem;">
+        <table class="rtable">
+          <thead>
+            <tr><th>Traverse</th><th>Distance&nbsp;(m)</th><th>Drift&nbsp;(% of dist.)</th><th>Rows recovered</th><th>Orientation spread</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Run 1 (coherent)</td><td>419</td><td class="hl">0.29</td><td>coherent structure</td><td class="muted">&ndash;</td></tr>
+            <tr><td>Run 2 (degraded)</td><td>686</td><td>3.07</td><td>9&ndash;14 of 20</td><td>6.00&deg;</td></tr>
+            <tr class="sep"><td>Lidar reference</td><td class="muted">&ndash;</td><td class="muted">&ndash;</td><td>20</td><td class="hl">0.74&deg;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== LIMITATIONS ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Limitations</h2>
+      <p class="section-sub">What these results do and do not establish.</p>
+      <div class="limits">
+        <div class="limit">
+          <h4><i class="fas fa-ruler-combined"></i> Proxy reference outdoors</h4>
+          <p>Outdoor geometry is measured against a manually annotated lidar-derived reference, not a survey, so
+          it inherits lidar-odometry and annotation uncertainty.</p>
+        </div>
+        <div class="limit">
+          <h4><i class="fas fa-seedling"></i> One farm, one crop</h4>
+          <p>The field evaluation covers a single commercial berry farm; proxy prompting across other crops,
+          cultivation systems, and visual conditions remains untested.</p>
+        </div>
+        <div class="limit">
+          <h4><i class="fas fa-location-crosshairs"></i> No loop closure</h4>
+          <p>SANA-map inherits error from its pose source. Locally correct observations can still yield a
+          globally distorted map when VIO drifts.</p>
+        </div>
+        <div class="limit">
+          <h4><i class="fas fa-object-ungroup"></i> Plant fragmentation</h4>
+          <p>Connected-component extraction can split one plant into several instances, making plant-level
+          spacing less reliable than row-level geometry.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============== BIBTEX ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">BibTeX</h2>
+      <p class="section-sub">Preliminary entry, finalized on publication.</p>
+      <div class="bibtex-box"><pre>@inproceedings{webb2026sanamap,
+  title     = {From Words to Rows: Prompt-Conditioned Real-Time
+               Semantic Mapping for Agricultural Robots},
+  author    = {Webb, Travimadox and Amayo, Paul and
+               Nemaangani, Talifhani},
+  booktitle = {Southern Africa Telecommunication Networks and
+               Applications Conference (SATNAC)},
+  year      = {2026}
+}</pre></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ============== ACKNOWLEDGEMENTS ============== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Acknowledgements</h2>
+      <p class="section-sub" style="max-width:52rem;margin-left:auto;margin-right:auto;">
+        This work is based on research supported in part by the National Research Foundation of South Africa
+        (NRF) (Ref. No. PMDS250516313321). This work also received funding from the Google.org AI Collaborative
+        on Food Security. The funder was not involved in the study design, collection, analysis, interpretation
+        of data, the writing of this article, or the decision to submit it for publication.
+        The opinions, findings, conclusions, or recommendations expressed in this work are those of the authors
+        alone, and the NRF accepts no liability whatsoever in this regard.
+        We thank Greendale Berry Farm, Klapmuts, for site access.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Website template adapted from the
+        <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.
+        Source released under a
+        <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> license.
+      </p>
+      <p style="margin-top:0.4rem;">&copy; 2026 Travimadox Webb, Paul Amayo, and Talifhani Nemaangani, University of Cape Town.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
