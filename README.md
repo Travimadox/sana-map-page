@@ -40,8 +40,9 @@ Remaining `TODO`s in `index.html`:
   status (and the correct year) before publishing.
 - **Code** button: done, points to `https://github.com/Travimadox/SANA-map`.
 - **Paper PDF**: `static/pdf/paper.pdf` is a copy of
-  `satnac_full_paper/IEEE-conference-template-062824.pdf`; re-copy it whenever the paper is
-  recompiled.
+  `satnac_full_paper/paper_uct/SANA-map_UCT.pdf` (the UCT-blue galbot-template typeset, used
+  here for its look; `satnac_full_paper/IEEE-conference-template-062824.tex` remains the
+  authoritative/submission source). Re-copy whenever either is recompiled.
 - **Link previews**: done, `og:image` / `twitter:image` / `og:url` point at the absolute
   `https://travimadox.github.io/sana-map-page/...` URLs.
 
