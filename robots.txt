@@ -1,0 +1,7 @@
+# Note: crawlers only read robots.txt at the host root
+# (https://travimadox.github.io/robots.txt). This copy documents intent for
+# this project page; the Sitemap line must also be added to the root file.
+User-agent: *
+Allow: /
+
+Sitemap: https://travimadox.github.io/sana-map-page/sitemap.xml

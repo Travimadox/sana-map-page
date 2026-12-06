@@ -5,6 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SANA-map: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots</title>
   <meta name="description" content="SANA-map builds a real-time, open-vocabulary multichannel BEV crop map from RGB-D, pose, and text prompts, evaluated on an indoor plant grid and a commercial berry farm.">
+  <link rel="canonical" href="https://travimadox.github.io/sana-map-page/">
+
+  <!-- Bibliographic metadata (Google Scholar / Highwire Press tags) -->
+  <meta name="citation_title" content="From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots">
+  <meta name="citation_author" content="Webb, Travimadox">
+  <meta name="citation_author_institution" content="Department of Electrical Engineering, African Robotics Unit, University of Cape Town">
+  <meta name="citation_author" content="Amayo, Paul">
+  <meta name="citation_author_institution" content="Department of Electrical Engineering, African Robotics Unit, University of Cape Town">
+  <meta name="citation_author" content="Nemaangani, Talifhani">
+  <meta name="citation_author_institution" content="Department of Electrical Engineering, Intelligent Connectivity Group, University of Cape Town">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Southern Africa Telecommunication Networks and Applications Conference (SATNAC 2026)">
+  <meta name="citation_conference_location" content="Champagne Sports Resort, Central Drakensberg, KwaZulu-Natal, South Africa">
+  <meta name="citation_doi" content="10.5281/zenodo.24899135">
+  <meta name="citation_pdf_url" content="https://travimadox.github.io/sana-map-page/static/pdf/paper.pdf">
+  <meta name="citation_abstract_html_url" content="https://travimadox.github.io/sana-map-page/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="semantic mapping; agricultural robotics; open-vocabulary perception; bird's-eye-view mapping; RGB-D">
+  <meta name="citation_abstract" content="Plant-level agricultural tasks require maps that preserve crop geometry while remaining adaptable to changes in crop type, growth stage, and deployment objective. Conventional semantic mapping systems typically inherit a fixed detector vocabulary, while many open-vocabulary perception models remain too computationally expensive for continuous onboard use. This paper presents Semantic Agricultural Navigation Agent map (SANA-map), a real-time open-vocabulary semantic mapping system that constructs a multichannel bird's-eye-view (BEV) map from RGB-D observations, robot pose, and user-specified semantic categories. Open-vocabulary instance masks are fused with depth, back-projected into a semantic point cloud, voxelised, and collapsed into a metric BEV representation. We evaluate SANA-map on a controlled 20-plant indoor test bed and at Greendale Berry Farm in Klapmuts, South Africa. Onboard benchmarking shows that YOLOE reaches 30.3 fps, while proxy prompts recover a usable crop signal when direct crop prompts fail. The complete pipeline operates at 13.7 Hz indoors and 20.9 Hz outdoors; a controlled logging comparison shows that exporting the map every frame reduces throughput to 6.5 Hz, whereas exporting every 30th frame sustains 22.4 Hz. Conditioned on successful row recovery, SANA-map matches indoor inter-row spacing with 0.062 m mean absolute error (12 of 15 runs) and outdoor within-bed spacing with 0.134 m mean absolute error (3 of 5 traverses) on traversals with coherent pose estimates. Separate drift-degraded traversals show that odometry error propagates directly into global row distortion. These results demonstrate real-time, reconfigurable semantic mapping via visually grounded proxy prompting, without farm- or crop-specific detector retraining.">
+
+  <!-- Dublin Core (read by Zotero, Mendeley and other reference managers) -->
+  <meta name="DC.title" content="From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots">
+  <meta name="DC.creator" content="Webb, Travimadox">
+  <meta name="DC.creator" content="Amayo, Paul">
+  <meta name="DC.creator" content="Nemaangani, Talifhani">
+  <meta name="DC.date" content="2026">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.24899135">
+  <meta name="DC.language" content="en">
+  <meta name="DC.type" content="Text">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": "https://doi.org/10.5281/zenodo.24899135",
+    "headline": "From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots",
+    "name": "From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots",
+    "alternateName": "SANA-map",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Travimadox Webb",
+        "givenName": "Travimadox",
+        "familyName": "Webb",
+        "affiliation": {"@type": "Organization", "name": "African Robotics Unit, Department of Electrical Engineering, University of Cape Town"}
+      },
+      {
+        "@type": "Person",
+        "name": "Paul Amayo",
+        "givenName": "Paul",
+        "familyName": "Amayo",
+        "affiliation": {"@type": "Organization", "name": "African Robotics Unit, Department of Electrical Engineering, University of Cape Town"}
+      },
+      {
+        "@type": "Person",
+        "name": "Talifhani Nemaangani",
+        "givenName": "Talifhani",
+        "familyName": "Nemaangani",
+        "affiliation": {"@type": "Organization", "name": "Intelligent Connectivity Group, Department of Electrical Engineering, University of Cape Town"}
+      }
+    ],
+    "datePublished": "2026-10",
+    "inLanguage": "en",
+    "abstract": "Plant-level agricultural tasks require maps that preserve crop geometry while remaining adaptable to changes in crop type, growth stage, and deployment objective. Conventional semantic mapping systems typically inherit a fixed detector vocabulary, while many open-vocabulary perception models remain too computationally expensive for continuous onboard use. This paper presents Semantic Agricultural Navigation Agent map (SANA-map), a real-time open-vocabulary semantic mapping system that constructs a multichannel bird's-eye-view (BEV) map from RGB-D observations, robot pose, and user-specified semantic categories. Open-vocabulary instance masks are fused with depth, back-projected into a semantic point cloud, voxelised, and collapsed into a metric BEV representation. We evaluate SANA-map on a controlled 20-plant indoor test bed and at Greendale Berry Farm in Klapmuts, South Africa. Onboard benchmarking shows that YOLOE reaches 30.3 fps, while proxy prompts recover a usable crop signal when direct crop prompts fail. The complete pipeline operates at 13.7 Hz indoors and 20.9 Hz outdoors; a controlled logging comparison shows that exporting the map every frame reduces throughput to 6.5 Hz, whereas exporting every 30th frame sustains 22.4 Hz. Conditioned on successful row recovery, SANA-map matches indoor inter-row spacing with 0.062 m mean absolute error (12 of 15 runs) and outdoor within-bed spacing with 0.134 m mean absolute error (3 of 5 traverses) on traversals with coherent pose estimates. Separate drift-degraded traversals show that odometry error propagates directly into global row distortion. These results demonstrate real-time, reconfigurable semantic mapping via visually grounded proxy prompting, without farm- or crop-specific detector retraining.",
+    "keywords": ["semantic mapping", "agricultural robotics", "open-vocabulary perception", "bird's-eye-view mapping", "RGB-D"],
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.5281/zenodo.24899135",
+      "url": "https://doi.org/10.5281/zenodo.24899135"
+    },
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.24899135",
+      "https://zenodo.org/records/24899136"
+    ],
+    "url": "https://travimadox.github.io/sana-map-page/",
+    "mainEntityOfPage": "https://travimadox.github.io/sana-map-page/",
+    "image": "https://travimadox.github.io/sana-map-page/static/images/og-image.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://travimadox.github.io/sana-map-page/static/pdf/paper.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    "publication": {
+      "@type": "PublicationEvent",
+      "name": "Southern Africa Telecommunication Networks and Applications Conference (SATNAC 2026)",
+      "startDate": "2026-10-11",
+      "endDate": "2026-10-15",
+      "url": "https://satnac.org.za/",
+      "location": {
+        "@type": "Place",
+        "name": "Champagne Sports Resort",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Central Drakensberg",
+          "addressRegion": "KwaZulu-Natal",
+          "addressCountry": "ZA"
+        }
+      }
+    }
+  }
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
@@ -48,6 +153,8 @@
       </div>
       <p class="affiliation"><sup>1</sup>African Robotics Unit &nbsp;&middot;&nbsp; <sup>2</sup>Intelligent Connectivity Group</p>
       <p class="affiliation">Department of Electrical Engineering, University of Cape Town, South Africa</p>
+      <p class="affiliation">Southern Africa Telecommunication Networks and Applications Conference (SATNAC 2026), Central Drakensberg, South Africa, 11&ndash;15 October 2026</p>
+      <p class="affiliation">DOI: <a href="https://doi.org/10.5281/zenodo.24899135">10.5281/zenodo.24899135</a></p>
       <div class="affil-logos">
         <img src="static/images/logos/uct.png" alt="University of Cape Town">
         <img src="static/images/logos/aru.png" alt="African Robotics Unit (ARU)">
@@ -60,6 +167,9 @@
         </a>
         <a class="link-btn" href="https://github.com/Travimadox/SANA-map" target="_blank" rel="noopener">
           <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a class="link-btn" href="https://doi.org/10.5281/zenodo.24899135">
+          <span class="icon"><i class="fas fa-fingerprint"></i></span><span>DOI (Zenodo)</span>
         </a>
         <a class="link-btn is-ghost" href="#results">
           <span class="icon"><i class="fas fa-chart-column"></i></span><span>Results</span>
@@ -471,7 +581,11 @@
                Nemaangani, Talifhani},
   booktitle = {Southern Africa Telecommunication Networks and
                Applications Conference (SATNAC)},
-  year      = {2026}
+  address   = {Central Drakensberg, South Africa},
+  month     = oct,
+  year      = {2026},
+  doi       = {10.5281/zenodo.24899135},
+  url       = {https://doi.org/10.5281/zenodo.24899135}
 }</pre></div>
     </div>
   </section>

@@ -49,6 +49,21 @@ Remaining `TODO`s in `index.html`:
 If the paper is under anonymous review anywhere, keep the repo/page private until it is
 accepted; the page carries author names, affiliations, and logos.
 
+## Scholarly metadata (keep in sync)
+
+`index.html` carries Google Scholar `citation_*` tags, Dublin Core tags and a Schema.org
+`ScholarlyArticle` JSON-LD block. If the title, authors, abstract, DOI or venue change, update
+all three plus the visible text and the BibTeX entry. The DOI used is the Zenodo **concept** DOI
+`10.5281/zenodo.24899135` (always resolves to the latest version).
+
+Recompiling the paper drops the PDF Title/Author metadata unless the LaTeX source sets
+`\hypersetup{pdftitle=..., pdfauthor=...}`; otherwise re-apply it to `static/pdf/paper.pdf`
+(e.g. with pikepdf) after re-copying.
+
+`sitemap.xml` and `robots.txt` live here for reference, but crawlers only read
+`https://travimadox.github.io/robots.txt`, so the sitemap must also be listed there or submitted
+in Google Search Console.
+
 ## Regenerating the figure images
 
 Figure PNGs are rendered from the paper's `figures/*.pdf` at 200 dpi:
@@ -93,6 +108,7 @@ website/
 ├── index.html
 ├── .nojekyll
 ├── README.md
+├── robots.txt, sitemap.xml
 └── static/
     ├── css/index.css
     ├── pdf/paper.pdf
